@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -27,6 +26,7 @@ body {
   justify-content: center;
   align-items: center;
   background: #f4f4f4;
+  z-index: 2;
 }
 
 .container {
@@ -75,8 +75,12 @@ button {
 }
 
 @keyframes zoom {
-  from { transform: scale(0.3); }
-  to { transform: scale(1); }
+  from {
+    transform: scale(0.3);
+  }
+  to {
+    transform: scale(1);
+  }
 }
 
 #scare.flash {
@@ -84,8 +88,12 @@ button {
 }
 
 @keyframes flash {
-  0%, 100% { filter: brightness(1); }
-  50% { filter: brightness(0.3); }
+  0%, 100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(0.3);
+  }
 }
 </style>
 </head>
@@ -95,11 +103,13 @@ button {
 <div id="intro">
   <div class="container">
     <h1>Survei</h1>
+
     <p>
       Kami mengundang Anda untuk mengikuti
       survei singkat ini.
     </p>
-    <button onclick="startSurvey()">
+
+    <button id="startButton">
       Mulai Survei
     </button>
   </div>
@@ -109,29 +119,40 @@ button {
   <img src="scary.png" alt="Gambar horor">
 </div>
 
-<audio id="horrorAudio" src="horror.mp3" preload="auto"></audio>
+<audio
+  id="horrorAudio"
+  src="horror_184410797.mp3"
+  preload="auto"
+></audio>
 
 <script>
-function startSurvey() {
-  const audio = document.getElementById("horrorAudio");
+const startButton = document.getElementById("startButton");
+const intro = document.getElementById("intro");
+const scare = document.getElementById("scare");
+const horrorAudio = document.getElementById("horrorAudio");
 
-  // Memulai audio setelah interaksi pengunjung
-  audio.volume = 0.7;
+startButton.addEventListener("click", function () {
 
-  document.getElementById("intro").style.display = "none";
+  // Sembunyikan halaman survei
+  intro.style.display = "none";
 
-  setTimeout(() => {
-    const scare = document.getElementById("scare");
+  // Tunggu 2 detik sebelum gambar muncul
+  setTimeout(function () {
 
     scare.style.display = "block";
     scare.classList.add("flash");
 
-    audio.play().catch(error => {
-      console.log("Audio tidak dapat diputar:", error);
+    // Putar audio jumpscare
+    horrorAudio.volume = 0.7;
+    horrorAudio.currentTime = 0;
+
+    horrorAudio.play().catch(function(error) {
+      console.error("Audio gagal diputar:", error);
     });
 
   }, 2000);
-}
+
+});
 </script>
 
 </body>
