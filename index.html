@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Survei</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #f4f4f4;
+  font-family: Arial, sans-serif;
+}
+
+#intro {
+  position: fixed;
+  inset: 0;
+  background: #f4f4f4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+}
+
+.container {
+  background: white;
+  padding: 35px 25px;
+  width: 90%;
+  max-width: 400px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 3px 15px #0002;
+}
+
+h1 {
+  color: #222;
+  margin-bottom: 15px;
+}
+
+p {
+  color: #666;
+  margin-bottom: 25px;
+}
+
+button {
+  background: #2878d0;
+  color: white;
+  border: none;
+  padding: 14px 30px;
+  border-radius: 7px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#scare {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: black;
+  z-index: 10;
+}
+
+#scare img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: zoom 0.3s ease-out;
+}
+
+@keyframes zoom {
+  from { transform: scale(0.3); }
+  to { transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro">
+  <div class="container">
+    <h1>Survei</h1>
+    <p>
+      Kami mengundang Anda untuk mengikuti
+      survei singkat ini.
+    </p>
+    <button onclick="startSurvey()">
+      Mulai Survei
+    </button>
+  </div>
+</div>
+
+<div id="scare">
+  <img src="scary.png" alt="Gambar horor">
+</div>
+
+<script>
+let audioContext;
+
+function startSurvey() {
+  document.getElementById("intro").style.display = "none";
+
+  setTimeout(() => {
+    document.getElementById("scare").style.display = "block";
+    playHorrorSound();
+  }, 1800);
+}
+
+function playHorrorSound() {
+  audioContext = new (
+    window.AudioContext ||
+    window.webkitAudioContext
+  )();
+
+  const osc = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  osc.type = "sawtooth";
+
+  osc.frequency.setValueAtTime(
+    100, audioContext.currentTime
+  );
+
+  osc.frequency.exponentialRampToValueAtTime(
+    500, audioContext.currentTime + 0.5
+  );
+
+  osc.frequency.exponentialRampToValueAtTime(
+    80, audioContext.currentTime + 2
+  );
+
+  gain.gain.setValueAtTime(
+    0.001, audioContext.currentTime
+  );
+
+  gain.gain.linearRampToValueAtTime(
+    0.12, audioContext.currentTime + 0.3
+  );
+
+  gain.gain.linearRampToValueAtTime(
+    0.001, audioContext.currentTime + 3
+  );
+
+  osc.connect(gain);
+  gain.connect(audioContext.destination);
+
+  osc.start();
+  osc.stop(audioContext.currentTime + 3);
+}
+</script>
+
+</body>
+</html>
